@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kreyon Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo-circle">
+      <i class="fas fa-search" style="font-size:11px;"></i>
+    </div>
+    <div style="line-height:1.1;">
+      <div style="font-size:11px;font-weight:800;color:#3a5bd9;">WE FIND ANY SERVICE</div>
+      <div style="font-size:8px;color:#9aa5bc;font-weight:700;">.com</div>
+    </div>
+  </div>
+  <div class="topbar-icons">
+    <div class="icon-btn"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+    <div class="icon-btn"><i class="fas fa-envelope"></i><span class="badge">5</span></div>
+    <div class="icon-btn"><i class="fas fa-cog"></i></div>
+  </div>
+  <div class="topbar-right">
+    <div class="icon-btn"><i class="fas fa-search"></i></div>
+    <div class="icon-btn"><i class="fas fa-shopping-cart"></i></div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="avatar-wrap">
+      <div class="avatar"><i class="fas fa-user-tie"></i></div>
+      <div class="admin-name">Super Admin</div>
+    </div>
+    <nav class="nav-links">
+      <div class="nav-link active"><i class="fas fa-th-large"></i> Dashboard</div>
+      <div class="nav-link"><i class="fas fa-list-ul"></i> Member Listings</div>
+      <div class="nav-link"><i class="fas fa-cloud-upload-alt"></i> Bulk Upload</div>
+      <div class="nav-link"><i class="fas fa-bullhorn"></i> Create Campaign</div>
+      <div class="nav-link"><i class="fas fa-chart-line"></i> Campaign List</div>
+      <div class="nav-link"><i class="fas fa-envelope"></i> Mail List</div>
+      <div class="nav-link"><i class="fas fa-cog"></i> Manage Services</div>
+    </nav>
+  </aside>
+
+  <div class="content">
+    <div class="section-header">
+      <div class="section-title">Overview <i class="fas fa-chevron-right"></i></div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="tab-row">
+          <button class="tab today">today</button>
+          <button class="tab month">month</button>
+          <button class="tab year">year</button>
+        </div>
+        <button class="btn-logout">Log Out</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card blue">
+        <div class="stat-card-blob"></div>
+        <div class="stat-card-blob2"></div>
+        <div class="stat-top">
+          <div class="stat-today">&#x25C6; itoday</div>
+          <div class="stat-view"><i class="fas fa-eye stat-icon-top"></i> View Detail</div>
+        </div>
+        <div>
+          <div class="stat-label">Overall Sale</div>
+          <div class="stat-number">1231</div>
+        </div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-card-blob"></div>
+        <div class="stat-card-blob2"></div>
+        <div class="stat-top">
+          <div class="stat-today"><i class="fas fa-user"></i> itoday</div>
+          <div class="stat-view"><i class="fas fa-eye stat-icon-top"></i> View Detail</div>
+        </div>
+        <div>
+          <div class="stat-label">Overall Visited</div>
+          <div class="stat-number">1446</div>
+        </div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-card-blob"></div>
+        <div class="stat-card-blob2"></div>
+        <div class="stat-top">
+          <div class="stat-today"><i class="fas fa-arrow-trend-up"></i> itoday</div>
+          <div class="stat-view"><i class="fas fa-eye stat-icon-top"></i> View Detail</div>
+        </div>
+        <div>
+          <div class="stat-label">Overall Growth</div>
+          <div class="stat-number">65%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-bottom:2px;">Secondary <i class="fas fa-chevron-right"></i></div>
+
+    <div class="secondary-row">
+      <div class="chart-panel">
+        <div class="chart-panel-header">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="chart-panel-title">Total Sale</div>
+            <div class="chart-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#4e73f8;"></div> section1</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#e74c3c;"></div> section2</div>
+            </div>
+          </div>
+          <div class="chart-controls">
+            <div class="chart-select">Line Chart <i class="fas fa-chevron-down" style="font-size:9px;"></i></div>
+            <div class="chart-close"><i class="fas fa-times"></i></div>
+          </div>
+        </div>
+        <div style="position:relative;">
+          <div class="chart-dropdown" style="position:absolute;right:0;top:0;z-index:10;width:150px;display:block;">
+            <div class="chart-dropdown-item">Column Chart</div>
+            <div class="chart-dropdown-item" style="color:#3a5bd9;">Line Chart</div>
+            <div class="chart-dropdown-item">Pie Chart</div>
+            <div class="chart-dropdown-item">Stacked Column Chart</div>
+          </div>
+        </div>
+        <div class="chart-wrap" style="margin-top:4px;">
+          <canvas id="mainChart"></canvas>
+        </div>
+      </div>
+
+      <div class="activity-panel">
+        <div class="activity-header">
+          <div class="activity-title">User Activity</div>
+          <div class="activity-menu"><i class="fas fa-ellipsis-v"></i></div>
+        </div>
+        <div class="activity-item">
+          <div class="act-avatar">NN</div>
+          <div class="act-info">
+            <div class="act-user">User <i class="fas fa-star act-star"></i></div>
+            <div class="act-desc">new comment</div>
+          </div>
+          <div class="act-time">4 minutes ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="act-avatar">NN</div>
+          <div class="act-info">
+            <div class="act-user">User</div>
+            <div class="act-desc">ordered 2 items</div>
+          </div>
+          <div class="act-time">20 minutes ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="act-avatar">NN</div>
+          <div class="act-info">
+            <div class="act-user">User</div>
+            <div class="act-desc">ordered 1 item</div>
+          </div>
+          <div class="act-time">30 minutes ago</div>
+        </div>
+        <div class="kreyon-brand">kreyon</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ctx = document.getElementById('mainChart').getContext('2d');
+
+const labels = ['Mon','10am','20am','25am','27am','30am','1Feb','5Feb','10Feb','15Feb','20Feb'];
+
+const data1 = [500, 900, 1200, 1600, 800, 400, 900, 1400, 1100, 1500, 1800];
+const data2 = [200, 400, 700, 1100, 1700, 1830, 1500, 1100, 1400, 1300, 1600];
+
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels,
+    datasets: [
+      {
+        label: 'section1',
+        data: data1,
+        borderColor: '#4e73f8',
+        backgroundColor: 'rgba(78,115,248,0.08)',
+        borderWidth: 2.5,
+        pointRadius: 0,
+        tension: 0.45,
+        fill: true,
+      },
+      {
+        label: 'section2',
+        data: data2,
+        borderColor: '#e74c3c',
+        backgroundColor: 'rgba(231,76,60,0.06)',
+        borderWidth: 2.5,
+        pointRadius: [0,0,0,0,0,5,0,0,0,0,0],
+        pointBackgroundColor: '#e74c3c',
+        pointBorderColor: '#fff',
+        pointBorderWidth: 2,
+        tension: 0.45,
+        fill: false,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { mode: 'index', intersect: false },
+    },
+    scales: {
+      x: {
+        grid: { display: false },
+        ticks: { font: { size: 9, family: 'Nunito' }, color: '#9aa5bc' }
+      },
+      y: {
+        grid: { color: '#f0f4fb', lineWidth: 1 },
+        ticks: { font: { size: 9, family: 'Nunito' }, color: '#9aa5bc', maxTicksLimit: 5 },
+        min: 0,
+        max: 2200
+      }
+    }
+  }
+});
+
+document.querySelector('.chart-select').addEventListener('click', function(e) {
+  const dd = document.querySelector('.chart-dropdown');
+  dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+  e.stopPropagation();
+});
+
+document.addEventListener('click', function() {
+  document.querySelector('.chart-dropdown').style.display = 'none';
+});
+</script>
+</body>
+</html>
